@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e1057e">
+  <meta name="description" content="Mini Social Platform – Beiträge erstellen, liken und kommentieren.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Mini Social Platform</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#feed" aria-label="Mini Social Platform Startseite"><span class="brand-mark">m</span><span>Mini Social Platform</span></a>
+    <div class="top-actions">
+      <button class="button button-soft" id="installBtn" hidden>Installieren</button>
+      <button class="button button-ghost" id="importBtn">Laden</button>
+      <button class="button button-dark" id="exportBtn">Speichern</button>
+      <input id="fileInput" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main class="layout" id="feed">
+    <aside class="feed-panel panel">
+      <div class="section-heading"><div><p class="eyebrow">DEIN BEREICH</p><h2>Mein Feed</h2></div><span class="count-pill" id="postCount">0</span></div>
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Beiträge suchen …" autocomplete="off"></label>
+      <div id="postList" class="post-list" aria-live="polite"></div>
+      <p class="small-note">Deine Beiträge werden auf diesem Gerät gespeichert.</p>
+    </aside>
+
+    <section class="main-column">
+      <section class="panel post-panel" aria-labelledby="viewHeading">
+        <div class="section-heading"><div><p class="eyebrow">AKTUELLER BEITRAG</p><h2 id="viewHeading">Beitrag ansehen</h2></div><span class="live-dot" title="Lokal gespeichert"></span></div>
+        <div id="emptyState" class="empty-state"><div class="empty-icon">✳</div><h3>Dein Feed wartet auf dich</h3><p>Erstelle deinen ersten Beitrag und teile, was dich bewegt.</p><button class="button button-primary" id="firstPostBtn">Beitrag erstellen</button></div>
+        <article id="postDetail" hidden>
+          <div class="author-row"><div class="avatar" id="avatar">M</div><div><strong id="username">Benutzername</strong><p id="timestamp" class="muted">Gerade eben</p></div></div>
+          <p id="postText" class="post-copy"></p>
+          <div class="post-toolbar"><div class="engagement"><button class="like-button" id="likeBtn" aria-label="Beitrag liken">♡ <span>Like</span></button><strong id="likeCount">0 Likes</strong></div><div class="post-actions"><button class="text-button" id="editBtn">Bearbeiten</button><button class="text-button danger-text" id="deleteBtn">Löschen</button></div></div>
+          <div class="comments-section"><div class="comments-title"><h3>Kommentare</h3><span id="commentCount" class="muted">0 Kommentare</span></div><div id="commentList" class="comment-list"></div><form id="commentForm" class="comment-form"><input id="commentInput" maxlength="280" placeholder="Schreibe einen Kommentar …" aria-label="Kommentar schreiben"><button class="button button-primary" type="submit">Senden</button></form><p id="commentError" class="feedback" role="alert"></p></div>
+        </article>
+      </section>
+
+      <section class="panel composer-panel" id="composer">
+        <div class="section-heading"><div><p class="eyebrow">TEILE DEINE GEDANKEN</p><h2 id="composerHeading">Neuen Beitrag erstellen</h2></div><span class="composer-emoji">✎</span></div>
+        <form id="postForm"><label class="sr-only" for="postInput">Dein Beitrag</label><textarea id="postInput" maxlength="280" rows="4" placeholder="Was gibt es Neues? Schreibe deinen Beitrag … (max. 280 Zeichen)"></textarea><div class="composer-footer"><span id="charCount" class="muted">0 / 280</span><div class="composer-buttons"><button type="button" class="button button-plain" id="cancelEditBtn" hidden>Abbrechen</button><button type="submit" class="button button-primary" id="publishBtn">Veröffentlichen <span aria-hidden="true">↗</span></button></div></div></form>
+        <p id="postError" class="feedback" role="alert"></p>
+      </section>
+    </section>
+  </main>
+  <footer>Mini Social Platform <span>·</span> Deine kleine Community</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
